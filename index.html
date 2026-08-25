@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>NEXORA — Experience Beyond</title>
+  <meta name="description" content="Download the NEXORA Android application.">
+
+  <!-- META PIXEL -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window,document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+
+    fbq('init', '1313208364078406');
+    fbq('track', 'PageView');
+  </script>
+
+  <noscript>
+    <img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1313208364078406&ev=PageView&noscript=1"/>
+  </noscript>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --blue: #4b8cff;
+      --purple: #7c5cff;
+      --cyan: #4de1e8;
+      --bg: #060713;
+    }
+
+    html { background: var(--bg); }
+
+    body {
+      font-family: 'Outfit', Arial, sans-serif;
+      background: var(--bg);
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .page {
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+      padding: 24px 18px 45px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(69, 91, 255, .17), transparent 28%),
+        radial-gradient(circle at 5% 90%, rgba(0, 194, 255, .10), transparent 25%),
+        radial-gradient(circle at 95% 70%, rgba(133, 72, 255, .12), transparent 28%),
+        linear-gradient(145deg, #080a1d 0%, #0b0d25 50%, #050610 100%);
+    }
+
+    .grid {
+      position: absolute;
+      width: 150%;
+      height: 60%;
+      bottom: -28%;
+      left: -25%;
+      background-image:
+        linear-gradient(rgba(89, 126, 255, .08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(89, 126, 255, .08) 1px, transparent 1px);
+      background-size: 55px 55px;
+      transform: perspective(500px) rotateX(62deg);
+      mask-image: linear-gradient(to bottom, transparent, black);
+      pointer-events: none;
+    }
+
+    nav {
+      width: min(700px, 100%);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 20;
+    }
+
+    .brand-small {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .mini-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #4d8fff, #714cff);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 25px rgba(74, 111, 255, .35);
+      transform: rotate(-8deg);
+    }
+
+    .mini-logo::after {
+      content: "✦";
+      font-size: 20px;
+    }
+
+    .version {
+      padding: 8px 13px;
+      border: 1px solid rgba(255,255,255,.09);
+      background: rgba(255,255,255,.04);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      color: #9da5bd;
+      font-size: 12px;
+    }
+
+    .visual {
+      width: 300px;
+      height: 300px;
+      margin-top: 38px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 900px;
+    }
+
+    .rings {
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      border: 1px solid rgba(90, 143, 255, .20);
+      border-radius: 50%;
+      transform: rotateX(68deg) rotateZ(-20deg);
+      animation: spin 10s linear infinite;
+      box-shadow: 0 0 30px rgba(70, 130, 255, .12);
+    }
+
+    .rings::before,
+    .rings::after {
+      content: "";
+      position: absolute;
+      inset: 22px;
+      border: 1px solid rgba(119, 91, 255, .14);
+      border-radius: inherit;
+    }
+
+    .rings::after {
+      inset: 48px;
+      border-color: rgba(77, 225, 232, .13);
+    }
+
+    .cube {
+      position: absolute;
+      width: 52px;
+      height: 52px;
+      transform-style: preserve-3d;
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .cube span {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(85,145,255,.75), rgba(89,64,210,.35));
+      border: 1px solid rgba(255,255,255,.16);
+      backdrop-filter: blur(4px);
+    }
+
+    .cube span:nth-child(1) { transform: translateZ(26px); }
+    .cube span:nth-child(2) { transform: rotateY(90deg) translateZ(26px); }
+    .cube span:nth-child(3) { transform: rotateX(90deg) translateZ(26px); }
+
+    .cube.one {
+      top: 28px;
+      right: 20px;
+      transform: rotateX(25deg) rotateY(35deg);
+    }
+
+    .cube.two {
+      width: 35px;
+      height: 35px;
+      bottom: 45px;
+      left: 28px;
+      animation-delay: -2s;
+      transform: rotateX(45deg) rotateY(-30deg);
+    }
+
+    .core {
+      width: 142px;
+      height: 142px;
+      border-radius: 42px;
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotateX(8deg) rotateY(-12deg) rotateZ(8deg);
+      background: linear-gradient(135deg, rgba(255,255,255,.24), rgba(255,255,255,.05));
+      border: 1px solid rgba(255,255,255,.20);
+      box-shadow:
+        -18px 25px 50px rgba(0,0,0,.45),
+        0 0 45px rgba(75, 122, 255, .22),
+        inset 0 1px 1px rgba(255,255,255,.35);
+      backdrop-filter: blur(15px);
+      animation: coreFloat 5s ease-in-out infinite;
+    }
+
+    .core::before {
+      content: "";
+      position: absolute;
+      width: 88px;
+      height: 88px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #61c7ff, #526cff 55%, #9a62ff);
+      box-shadow: 0 15px 30px rgba(57, 103, 255, .4);
+    }
+
+    .core-symbol {
+      position: relative;
+      z-index: 2;
+      font-size: 48px;
+    }
+
+    .shine {
+      position: absolute;
+      width: 65%;
+      height: 25%;
+      top: 10px;
+      left: 15px;
+      border-radius: 50%;
+      background: linear-gradient(to bottom, rgba(255,255,255,.25), transparent);
+      transform: rotate(-20deg);
+    }
+
+    .eyebrow {
+      margin-top: 20px;
+      padding: 8px 15px;
+      border-radius: 50px;
+      color: #8eb8ff;
+      font-size: 11px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      border: 1px solid rgba(93, 145, 255, .17);
+      background: rgba(67, 119, 255, .07);
+    }
+
+    h1 {
+      margin-top: 19px;
+      font-size: clamp(48px, 14vw, 72px);
+      line-height: .9;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: -3px;
+      background: linear-gradient(135deg, #ffffff 15%, #85b6ff 55%, #9578ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      max-width: 420px;
+      text-align: center;
+      margin-top: 20px;
+      color: #929ab1;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .download-btn {
+      width: min(440px, 100%);
+      margin-top: 36px;
+      padding: 6px;
+      border-radius: 24px;
+      text-decoration: none;
+      display: block;
+      background: linear-gradient(100deg, #4b9eff, #7255ff);
+      box-shadow: 0 18px 45px rgba(67, 102, 255, .30);
+      transition: .3s ease;
+      z-index: 5;
+    }
+
+    .download-btn:hover {
+      transform: translateY(-5px) scale(1.01);
+    }
+
+    .btn-inner {
+      min-height: 66px;
+      border-radius: 19px;
+      background: linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.03));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      color: white;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .download-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,.16);
+      font-size: 20px;
+    }
+
+    .info-row {
+      width: min(600px, 100%);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 55px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .info-card {
+      min-height: 105px;
+      padding: 15px 8px;
+      border-radius: 22px;
+      text-align: center;
+      background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
+      border: 1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(15px);
+    }
+
+    .info-icon { font-size: 19px; margin-bottom: 8px; }
+
+    .info-value {
+      font-size: 17px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #78c7ff, #74e5c2);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .info-label {
+      margin-top: 4px;
+      color: #818aa2;
+      font-size: 9px;
+      letter-spacing: 1.3px;
+    }
+
+    footer {
+      margin-top: 55px;
+      color: #5e667c;
+      font-size: 12px;
+      text-align: center;
+      position: relative;
+      z-index: 5;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: #67b8ff;
+      box-shadow: 0 0 18px currentColor;
+      opacity: .5;
+      animation: particle 5s ease-in-out infinite;
+    }
+
+    .p1 { width: 5px; height: 5px; top: 25%; left: 8%; }
+    .p2 { width: 8px; height: 8px; top: 42%; right: 7%; color: #9c7cff; }
+    .p3 { width: 4px; height: 4px; bottom: 25%; left: 10%; color: #4de1e8; }
+    .p4 { width: 6px; height: 6px; bottom: 12%; right: 13%; color: #4de1e8; }
+
+    @keyframes spin {
+      from { transform: rotateX(68deg) rotateZ(-20deg); }
+      to { transform: rotateX(68deg) rotateZ(340deg); }
+    }
+
+    @keyframes coreFloat {
+      0%, 100% {
+        transform: rotateX(8deg) rotateY(-12deg) rotateZ(8deg) translateY(0);
+      }
+      50% {
+        transform: rotateX(-2deg) rotateY(12deg) rotateZ(-5deg) translateY(-12px);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% { margin-top: 0; }
+      50% { margin-top: -14px; }
+    }
+
+    @keyframes particle {
+      0%, 100% { transform: translateY(0); opacity: .35; }
+      50% { transform: translateY(-18px); opacity: .8; }
+    }
+
+    @media (max-width: 480px) {
+      .visual {
+        width: 260px;
+        height: 260px;
+        margin-top: 25px;
+      }
+
+      .core { width: 125px; height: 125px; }
+      .rings { width: 205px; height: 205px; }
+      .info-row { margin-top: 45px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="page">
+    <div class="grid"></div>
+
+    <div class="particle p1"></div>
+    <div class="particle p2"></div>
+    <div class="particle p3"></div>
+    <div class="particle p4"></div>
+
+    <nav>
+      <div class="brand-small">
+        <div class="mini-logo"></div>
+        <span>NEXORA</span>
+      </div>
+      <div class="version">ANDROID • v2.0</div>
+    </nav>
+
+    <section class="visual">
+      <div class="rings"></div>
+
+      <div class="cube one">
+        <span></span><span></span><span></span>
+      </div>
+
+      <div class="cube two">
+        <span></span><span></span><span></span>
+      </div>
+
+      <div class="core">
+        <div class="shine"></div>
+        <div class="core-symbol">✦</div>
+      </div>
+    </section>
+
+    <div class="eyebrow">✦ THE NEXT EXPERIENCE</div>
+
+    <h1>NEXORA</h1>
+
+    <p class="subtitle">
+      Step into a new generation of digital experience.
+      Fast, smooth and designed to feel different.
+    </p>
+
+    <!-- DOWNLOAD BUTTON: EXACT APK FILENAME -->
+    <a href="./bypassed3296846201716324%20(2).apk"
+       download
+       class="download-btn"
+       onclick="trackDownload()">
+      <div class="btn-inner">
+        <div class="download-circle">↓</div>
+        <span>Download APK</span>
+      </div>
+    </a>
+
+    <section class="info-row">
+      <div class="info-card">
+        <div class="info-icon">⚡</div>
+        <div class="info-value">FAST</div>
+        <div class="info-label">EXPERIENCE</div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">✦</div>
+        <div class="info-value">NEW</div>
+        <div class="info-label">GENERATION</div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">∞</div>
+        <div class="info-value">24/7</div>
+        <div class="info-label">AVAILABLE</div>
+      </div>
+    </section>
+
+    <footer>NEXORA © 2026 • ALL RIGHTS RESERVED</footer>
+  </main>
+
+  <script>
+    function trackDownload() {
+      if (typeof fbq === "function") {
+        fbq('track', 'Lead');
+        fbq('trackCustom', 'AppDownload');
+      }
+    }
+  </script>
+
+</body>
+</html>
